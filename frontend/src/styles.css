@@ -1,0 +1,19 @@
+/* You can add global styles to this file, and also import other style files */
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+@import 'ngx-toastr/toastr';
+
+/* Angular Material primary color override */
+
+/* Angular Material butonlarının ana rengini tamamen #1976d2 yapmak için özel stil */
+.mat-mdc-raised-button.mat-primary,
+.mat-mdc-unelevated-button.mat-primary,
+.mat-mdc-outlined-button.mat-primary,
+.mat-mdc-fab.mat-primary,
+.mat-mdc-mini-fab.mat-primary {
+	background-color: #1976d2 !important;
+	color: #fff !important;
+}
+
+body, html {
+	font-family: 'Corbel', Arial, sans-serif;
+}

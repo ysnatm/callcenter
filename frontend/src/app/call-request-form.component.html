@@ -1,0 +1,32 @@
+<form #form="ngForm" (ngSubmit)="submit()">
+  <h2>Yeni Çağrı Talebi</h2>
+  <select [(ngModel)]="call.callRequestId" name="callRequestId" required>
+    <option value="" disabled selected>Çağrı Talebi Seçiniz</option>
+    <option *ngFor="let r of openCallRequests" [ngValue]="r.id">Talep #{{r.id}} - {{r.description}}</option>
+  </select>
+  <input type="datetime-local" [(ngModel)]="call.date" name="date" required>
+  <input [(ngModel)]="call.subject" name="subject" placeholder="Konu" required readonly style="background:#f0f0f0;color:#888;">
+  <textarea [(ngModel)]="call.description" name="description" placeholder="Açıklama" required></textarea>
+  <button type="submit" [disabled]="form.invalid">Kaydet</button>
+</form>
+<div *ngIf="openCallRequests.length > 0" style="margin-top:32px;">
+  <h3 style="color:#1976d2;margin-bottom:10px;">Açık Talepler (Son 5)</h3>
+  <table style="width:100%;background:#e3f0fb;border-radius:8px;box-shadow:0 2px 8px rgba(25,118,210,0.07);border:1.5px solid #1976d2;">
+    <thead>
+      <tr style="color:#1976d2;font-weight:700;">
+        <th style="padding:8px 4px;">Müşteri</th>
+        <th style="padding:8px 4px;">Tarih</th>
+        <th style="padding:8px 4px;">Konu</th>
+        <th style="padding:8px 4px;">Açıklama</th>
+      </tr>
+    </thead>
+    <tbody>
+  <tr *ngFor="let r of openCallRequests">
+        <td style="padding:6px 4px;">{{getRequestDescription(r.customerId)}}</td>
+  <td style="padding:6px 4px;">{{r.date | date:'dd.MM.yyyy HH:mm' : '+03:00'}}</td>
+        <td style="padding:6px 4px;">{{getRequestTypeName(r.requestTypeId)}}</td>
+        <td style="padding:6px 4px;">{{r.description}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

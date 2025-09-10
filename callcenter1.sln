@@ -1,0 +1,32 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".github", ".github", "{9C6578E7-E4FE-79BB-1635-F363CC1E80DD}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "asd", "asd", "{94D45FF0-9B18-2CFC-AB73-20BA1EE336D8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "backend", ".github\asd\backend\backend.csproj", "{797DDF8D-379C-563C-A62D-B7041AB12895}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{797DDF8D-379C-563C-A62D-B7041AB12895}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{797DDF8D-379C-563C-A62D-B7041AB12895}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{797DDF8D-379C-563C-A62D-B7041AB12895}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{797DDF8D-379C-563C-A62D-B7041AB12895}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{94D45FF0-9B18-2CFC-AB73-20BA1EE336D8} = {9C6578E7-E4FE-79BB-1635-F363CC1E80DD}
+		{797DDF8D-379C-563C-A62D-B7041AB12895} = {94D45FF0-9B18-2CFC-AB73-20BA1EE336D8}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {439C589E-1969-475A-B59F-2F7E24AD9327}
+	EndGlobalSection
+EndGlobal

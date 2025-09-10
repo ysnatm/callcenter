@@ -1,0 +1,37 @@
+<form #form="ngForm" (ngSubmit)="submit()">
+  <h2>Yeni Çağrı Kaydı</h2>
+  <select [(ngModel)]="call.callRequestId" name="callRequestId" required (ngModelChange)="onRequestChange()">
+    <option value="" disabled selected>Çağrı Talebi Seçiniz</option>
+    <option *ngFor="let r of openCallRequests" [ngValue]="r.id">Talep #{{r.id}} - {{r.description}}</option>
+  </select>
+  <input type="datetime-local" [(ngModel)]="call.date" name="date" required>
+  <input [(ngModel)]="call.subject" name="subject" placeholder="Konu" required readonly style="background:#f0f0f0;color:#888;">
+  <textarea [(ngModel)]="call.description" name="description" placeholder="Açıklama" required></textarea>
+  <button type="submit" [disabled]="form.invalid">Kaydet</button>
+
+  </form>
+
+<!-- Son 5 çağrı kaydı tablosu (call-list.component.css ile uyumlu) -->
+<div style="margin-top:32px;">
+  <h3 class="blue-title">Son 5 Çağrı Kaydı</h3>
+  <table *ngIf="lastCalls.length > 0">
+    <thead>
+      <tr>
+        <th>Müşteri</th>
+        <th>Tarih</th>
+        <th>Konu</th>
+        <th>Açıklama</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of lastCalls">
+        <td>{{c.customerName}}</td>
+        <td>{{c.date | date:'dd.MM.yyyy HH:mm' : '+03:00'}}</td>
+        <td>{{c.subject}}</td>
+        <td>{{c.description}}</td>
+      </tr>
+    </tbody>
+  </table>
+  <div *ngIf="lastCalls.length === 0" style="color:#888; margin-top:8px;">Kayıt bulunamadı.</div>
+</div>
+

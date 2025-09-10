@@ -1,0 +1,39 @@
+
+<div style="max-width:500px;margin:auto;">
+  <h1>Çağrı Merkezi Kayıt</h1>
+
+  <!-- Müşteri Ekleme Formu -->
+  <form (ngSubmit)="addCustomer()" style="margin-bottom:20px;display:flex;gap:8px;align-items:center;">
+    <input type="text" [(ngModel)]="newCustomerName" name="newCustomerName" placeholder="Yeni Müşteri Adı" required>
+    <button mat-raised-button color="primary" type="submit">Müşteri Ekle</button>
+  </form>
+
+  <!-- Çağrı Kaydı Formu -->
+  <form (ngSubmit)="submit()" #callForm="ngForm">
+    <mat-form-field appearance="outline" style="width:100%;margin-bottom:10px;">
+      <mat-label>Arayan Seçiniz</mat-label>
+      <mat-select [(ngModel)]="call.name" name="name" required>
+        <mat-option *ngFor="let customer of customers" [value]="customer.name">{{customer.name}}</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <input type="datetime-local" [(ngModel)]="call.time" name="time">
+    <textarea [(ngModel)]="call.question" name="question" placeholder="Soru" required></textarea>
+    <textarea [(ngModel)]="call.answer" name="answer" placeholder="Cevap" required></textarea>
+  <button mat-raised-button color="primary" type="submit">Kaydet</button>
+  </form>
+
+  <h2>Kayıtlar</h2>
+  <table style="width:100%;border-collapse:collapse;">
+    <thead>
+      <tr><th>Ad</th><th>Zaman</th><th>Soru</th><th>Cevap</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of calls">
+        <td>{{c.name}}</td>
+        <td>{{c.time}}</td>
+        <td>{{c.question}}</td>
+        <td>{{c.answer}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

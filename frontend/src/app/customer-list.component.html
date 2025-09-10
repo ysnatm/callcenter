@@ -1,0 +1,43 @@
+<h2 class="blue-title">Müşteri Listesi</h2>
+<table style="width:100%;border-collapse:collapse;">
+  <thead>
+    <tr>
+      <th>Ad</th>
+      <th>E-posta</th>
+      <th>Telefon</th>
+      <th>Düzenle</th>
+      <th>Sil</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let c of customers">
+      <td>
+        <ng-container *ngIf="editingId === c.id; else nameView">
+          <input [(ngModel)]="editName" style="min-width:180px; max-width:260px; font-weight:500; font-size:15px; font-family:'Segoe UI',Arial,sans-serif; border:1.5px solid #1976d2; border-radius:4px; background:#f4f8fb; color:#222; box-shadow:0 1px 3px rgba(25,118,210,0.07); padding:6px 10px; outline:none; transition:border 0.2s, box-shadow 0.2s;" />
+        </ng-container>
+        <ng-template #nameView>{{c.name}}</ng-template>
+      </td>
+      <td>
+        <ng-container *ngIf="editingId === c.id; else emailView">
+          <input [(ngModel)]="editEmail" style="min-width:180px; max-width:260px; font-weight:500; font-size:15px; font-family:'Segoe UI',Arial,sans-serif; border:1.5px solid #1976d2; border-radius:4px; background:#f4f8fb; color:#222; box-shadow:0 1px 3px rgba(25,118,210,0.07); padding:6px 10px; outline:none; transition:border 0.2s, box-shadow 0.2s;" />
+        </ng-container>
+        <ng-template #emailView>{{c.email || '-'}} </ng-template>
+      </td>
+      <td>
+        <ng-container *ngIf="editingId === c.id; else phoneView">
+          <input [(ngModel)]="editPhone" style="min-width:180px; max-width:260px; font-weight:500; font-size:15px; font-family:'Segoe UI',Arial,sans-serif; border:1.5px solid #1976d2; border-radius:4px; background:#f4f8fb; color:#222; box-shadow:0 1px 3px rgba(25,118,210,0.07); padding:6px 10px; outline:none; transition:border 0.2s, box-shadow 0.2s;" />
+        </ng-container>
+        <ng-template #phoneView>{{c.phone || '-'}} </ng-template>
+      </td>
+      <td>
+  <button *ngIf="editingId !== c.id" (click)="startEdit(c)" style="background:#1976d2; color:#fff; border:none; border-radius:4px; padding:6px 16px; font-size:15px; font-weight:600; margin-right:4px; cursor:pointer; transition:background 0.2s;">Düzenle</button>
+  <button *ngIf="editingId === c.id" (click)="saveEdit(c)" style="background:#43a047; color:#fff; border:none; border-radius:4px; padding:6px 16px; font-size:15px; font-weight:600; margin-right:4px; cursor:pointer; transition:background 0.2s;">Kaydet</button>
+  <button *ngIf="editingId === c.id" (click)="cancelEdit()" style="background:#e53935; color:#fff; border:none; border-radius:4px; padding:6px 16px; font-size:15px; font-weight:600; cursor:pointer; transition:background 0.2s;">İptal</button>
+      </td>
+      <td>
+  <button (click)="deleteCustomer(c.id)" style="background:#e53935; color:#fff; border:none; border-radius:4px; padding:6px 16px; font-size:15px; font-weight:600; cursor:pointer; transition:background 0.2s;">Sil</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<!-- ConfirmDialogComponent Angular Material dialog ile dinamik olarak açılır, ek bir HTML eklemeye gerek yoktur. -->

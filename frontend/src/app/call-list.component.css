@@ -1,0 +1,105 @@
+tr td textarea {
+	border: 1.5px solid #1976d2;
+	border-radius: 4px;
+	padding: 6px 10px;
+	font-size: 15px;
+	font-family: 'Segoe UI', Arial, sans-serif;
+	background: #f4f8fb;
+	color: #222;
+	box-shadow: 0 1px 3px rgba(25,118,210,0.07);
+	outline: none;
+	transition: border 0.2s, box-shadow 0.2s;
+}
+tr td textarea:focus {
+	border: 2px solid #0d47a1;
+	background: #e3f0fd;
+	box-shadow: 0 2px 8px rgba(25,118,210,0.13);
+}
+/* Düzenleme modundaki input, select ve textarea'lar için kurumsal stil */
+tr td input[type="text"],
+tr td input[type="datetime-local"],
+tr td select,
+tr td textarea {
+	border: 1.5px solid #1976d2;
+	border-radius: 4px;
+	padding: 6px 10px;
+	font-size: 15px;
+	font-family: 'Segoe UI', Arial, sans-serif;
+	background: #f4f8fb;
+	color: #222;
+	box-shadow: 0 1px 3px rgba(25,118,210,0.07);
+	outline: none;
+	transition: border 0.2s, box-shadow 0.2s;
+}
+tr td input[type="text"]:focus,
+tr td input[type="datetime-local"]:focus,
+tr td select:focus,
+tr td textarea:focus {
+	border: 2px solid #0d47a1;
+	background: #e3f0fd;
+	box-shadow: 0 2px 8px rgba(25,118,210,0.13);
+}
+/* Başlık için mavi ton */
+.blue-title {
+	color: #1976d2;
+	text-align: center;
+	margin-bottom: 12px;
+}
+table {
+	width: 100%;
+	border-collapse: collapse;
+	background: #f8fbff;
+	font-family: 'Segoe UI', Arial, sans-serif;
+	box-shadow: 0 2px 8px rgba(25, 118, 210, 0.08);
+}
+
+th, td {
+	border: 1.5px solid #1976d2;
+	padding: 10px 14px;
+	text-align: left;
+}
+
+th {
+	background: #1976d2;
+	color: #fff;
+	font-weight: 600;
+	letter-spacing: 0.5px;
+}
+
+tr:nth-child(even) {
+	background: #e3f0fd;
+}
+
+tr:hover {
+	background: #bbdefb;
+	transition: background 0.2s;
+}
+
+button {
+	background: #1976d2;
+	color: #fff;
+	border: none;
+	border-radius: 4px;
+	padding: 5px 12px;
+	margin: 0 2px;
+	cursor: pointer;
+	font-size: 14px;
+	transition: background 0.2s;
+}
+
+button:hover {
+	background: #1565c0;
+}
+
+input[type="text"] {
+	border: 1.5px solid #1976d2;
+	border-radius: 3px;
+	padding: 4px 8px;
+	font-size: 14px;
+	outline: none;
+	transition: border 0.2s;
+}
+
+input[type="text"]:focus {
+	border: 2px solid #0d47a1;
+}

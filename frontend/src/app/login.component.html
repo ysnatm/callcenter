@@ -1,0 +1,15 @@
+<div class="login-container">
+  <div class="left-panel">
+    <img src="assets/122.jpg" alt="Arka Plan" class="bg-img" />
+    
+  </div>
+  <div class="right-panel">
+    <form (ngSubmit)="login()" #form="ngForm" class="login-form">
+      <h2>Hoşgeldiniz</h2>
+      <input type="text" [(ngModel)]="username" name="username" placeholder="Kullanıcı Adı" required />
+      <input type="password" [(ngModel)]="password" name="password" placeholder="Şifre" required />
+      <button type="submit" [disabled]="form.invalid || loading">Giriş</button>
+      <div class="error" *ngIf="error">{{error}}</div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,27 @@
+<form #form="ngForm" (ngSubmit)="submit()">
+  <h2>Yeni Müşteri Ekle</h2>
+  <input type="text" [(ngModel)]="name" name="name" placeholder="Müşteri Adı" required>
+  <input type="email" [(ngModel)]="email" name="email" placeholder="E-posta" required>
+  <input type="text"
+         [(ngModel)]="phone"
+         name="phone"
+         placeholder="Telefon Numarası"
+         required
+         pattern="^[0-9]{11}$"
+         maxlength="11"
+         (keypress)="onPhoneKeyPress($event)"
+         (input)="onPhoneInput($event)"
+         (paste)="onPhonePaste($event)"
+         #phoneInput="ngModel">
+  <div *ngIf="phoneInput.invalid && phoneInput.touched" style="color:red;">
+    Telefon numarası 11 haneli ve sadece rakam olmalıdır
+  </div>
+  <button type="submit" [disabled]="form.invalid">Ekle</button>
+
+  <div *ngIf="lastCustomer" style="margin-top:24px;padding:16px 12px;background:#e3f0fb;border-radius:8px;border:1.5px solid #1976d2;box-shadow:0 2px 8px rgba(25,118,210,0.07);color:#1976d2;">
+    <div style="font-weight:600;margin-bottom:4px;">Son Eklenen Müşteri:</div>
+    <div><b>Ad:</b> {{lastCustomer.name}}</div>
+    <div><b>E-posta:</b> {{lastCustomer.email}}</div>
+    <div><b>Telefon:</b> {{lastCustomer.phone}}</div>
+  </div>
+</form>
